@@ -1,49 +1,32 @@
 import java.util.Scanner;
-
 public class App {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         metodos m = new metodos();
-        System.out.println("Ingrese el numero de filas:");
-        int f = sc.nextInt();
-        System.out.println("Ingrese el numero de asientos: ");
-        int n = sc.nextInt();
-        obj[][] r = new obj[f][n];
-        boolean b = true;
-        boolean llenado = false;
-        while (b) {
-            System.out.println("================================");
-            System.out.println("Ingrese que desea hacer: ");
-            System.out.println("1) Llenar matriz");
-            System.out.println("2) Mostrar matriz");
-            System.out.println("3) Ordenar matriz");
-            System.out.println("4) salir");
-            switch (sc.nextInt()) {
+        Scanner sc = new Scanner(System.in);
+        obj[][] r = new obj[5][6];
+        boolean salir = true;
+        System.out.println("================================");
+        while (salir) {
+            System.out.println("1. Llenar matriz");
+            System.out.println("2. Buscar Producto");
+            System.out.println("3. Matriz de prueba");
+            System.out.println("4. Salir");
+            int opcion = sc.nextInt();
+            switch (opcion) {
                 case 1:
-                    m.LlenarMatriz(r);
-                    llenado = true;
+                    r = m.LlenarMatriz(r);
                     break;
                 case 2:
-                    if (llenado) {
-                        m.MostrarMatriz(r);
-                    } else {
-                        System.out.println("Primero debe llenar la matriz.");
-                    }
+                    m.buscar(r);
                     break;
                 case 3:
-                    if (llenado) {
-                        m.Ordenar(r);
-                    } else {
-                        System.out.println("Primero debe llenar la matriz.");
-                    }
+                    r = m.Prueba(r);
                     break;
                 case 4:
-                    b=false;
+                    salir = false;
                     break;
-
                 default:
-                    System.out.println("Opcion invalida");
-                    break;
+                    System.out.println("Opción no válida");
             }
         }
     }

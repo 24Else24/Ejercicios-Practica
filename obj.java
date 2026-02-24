@@ -1,31 +1,31 @@
 public class obj {
-    private int Fila;
-    private int Numasi;
+    private String Nombre;
     private double Precio;
+    private int Cantidad;
+    private int Fila;
+    private int Columna;
     
     public obj() {
     }
 
-    public obj(int fila, int numasi, double precio) {
-        Fila = fila;
-        Numasi = numasi;
+    
+
+    public obj(String nombre, double precio, int cantidad, int fila, int columna) {
+        Nombre = nombre;
         Precio = precio;
-    }
-
-    public int getFila() {
-        return Fila;
-    }
-
-    public void setFila(int fila) {
+        Cantidad = cantidad;
         Fila = fila;
+        Columna = columna;
     }
 
-    public int getNumasi() {
-        return Numasi;
+
+
+    public String getNombre() {
+        return Nombre;
     }
 
-    public void setNumasi(int numasi) {
-        Numasi = numasi;
+    public void setNombre(String nombre) {
+        Nombre = nombre;
     }
 
     public double getPrecio() {
@@ -36,5 +36,30 @@ public class obj {
         Precio = precio;
     }
 
+    public int getCantidad() {
+        return Cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        Cantidad = cantidad;
+    }
+
+    public int getFila() {
+        return Fila;
+    }
+
+    public void setFila(int fila) {
+        Fila = fila;
+    }
+
+    public int getColumna() {
+        return Columna;
+    }
+
+    public void setColumna(int columna) {
+        Columna = columna;
+    }
+
     
+
 }
