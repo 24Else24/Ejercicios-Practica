@@ -10,6 +10,7 @@ public class App {
         int n = sc.nextInt();
         obj[][] r = new obj[f][n];
         boolean b = true;
+        boolean llenado = false;
         while (b) {
             System.out.println("================================");
             System.out.println("Ingrese que desea hacer: ");
@@ -20,12 +21,21 @@ public class App {
             switch (sc.nextInt()) {
                 case 1:
                     m.LlenarMatriz(r);
+                    llenado = true;
                     break;
                 case 2:
-                    m.MostrarMatriz(r);
+                    if (llenado) {
+                        m.MostrarMatriz(r);
+                    } else {
+                        System.out.println("Primero debe llenar la matriz.");
+                    }
                     break;
                 case 3:
-                    m.Ordenar(r);
+                    if (llenado) {
+                        m.Ordenar(r);
+                    } else {
+                        System.out.println("Primero debe llenar la matriz.");
+                    }
                     break;
                 case 4:
                     b=false;
