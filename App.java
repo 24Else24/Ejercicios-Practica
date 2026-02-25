@@ -6,10 +6,11 @@ public class App {
         meto m = new meto();
         System.out.println("Ingrese el tamaño de la matriz: ");
         int n = sc.nextInt();
-        Obje[][] r1 = new Obje[n][n];
-        Obje[][] r2 = new Obje[n][n];
-        Obje[][] rr = new Obje[n * n][n];
+        Obje[][] r1 = new Obje[n][n]; // matriz 1
+        Obje[][] r2 = new Obje[n][n]; // matriz 2
+        Obje[][] rr = new Obje[n * n][n * n]; // matriz resultante
         boolean b = true;
+        boolean mll = false;
         while (b) {
             System.out.println("========================================");
             System.out.println("Bienvenido que desea realizar?: ");
@@ -22,20 +23,34 @@ public class App {
                     m.LlenarMatriz(r1);
                     System.out.println("========================================");
                     m.LlenarMatriz(r2);
+                    mll= true;
                     break;
                 case 2:
-                    System.out.println("========================================");
-                    m.MostrarMatriz(r1);
-                    m.MostrarMatriz(r2);
+                    if (mll) {
+                        System.out.println("========================================");
+                        m.MostrarMatriz(r1);
+                        m.MostrarMatriz(r2);
+                    }else
+                    {
+                        System.out.println("La matriz aun no fue llenada");
+                    }
                     break;
                 case 3:
-                    
+                    if (mll) {
+                        System.out.println("========================================");
+                    m.fusion(r1, r2, rr);
+                    m.MostrarMatriz(rr);
+                    }else
+                    {
+                        System.out.println("La matriz aun no fue llenada");
+                    }
                     break;
                 case 4:
-
+                    b = false;
                     break;
 
                 default:
+                    System.out.println("Opcion invalida intente nuevamente: ");
                     break;
             }
         }
