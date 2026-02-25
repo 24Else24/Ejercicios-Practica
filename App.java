@@ -15,7 +15,7 @@ public class App {
             System.out.println("Bienvenido que desea realizar?: ");
             System.out.println("1) LLenar ambas matrices");
             System.out.println("2) Mostrar Ambas matrices");
-            System.out.println("3)Fusionar ambas matrices y mostrar la resultante");
+            System.out.println("3) Fusionar ambas matrices y mostrar la resultante");
             System.out.println("4) Salir");
             switch (sc.nextInt()) {
                 case 1:
@@ -24,8 +24,15 @@ public class App {
                     m.LlenarMatriz(r2);
                     break;
                 case 2:
+                    System.out.println("========================================");
                     m.MostrarMatriz(r1);
                     m.MostrarMatriz(r2);
+                    break;
+                case 3:
+                    
+                    break;
+                case 4:
+
                     break;
 
                 default:

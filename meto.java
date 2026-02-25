@@ -1,4 +1,5 @@
 import java.util.Scanner;
+
 public class meto {
     Scanner sc = new Scanner(System.in);
 
@@ -17,6 +18,7 @@ public class meto {
         }
         return r;
     }
+
     public void MostrarMatriz(Obje[][] m) {
         for (int i = 0; i < m.length; i++) {
             for (int j = 0; j < m.length; j++) {
@@ -27,5 +29,25 @@ public class meto {
             }
 
         }
+    }
+
+    public Obje[][] fusion(Obje[][] r1, Obje[][] r2, Obje[][] rr) {
+        for (int i = 0; i < r1.length; i++) {
+            for (int j = 0; j < r1.length; j++) {
+                for (int i2 = 0; i2 < r1.length; i2++) {
+                    for (int j2 = 0; j2 < r1.length; j2++) {
+                        if (r1[i][j].getDescripcion().trim().equalsIgnoreCase(r2[i2][j2].getDescripcion()) ) {
+                            rr[i][j].setCantidad(r1[i][j].getCantidad()+r2[i2][j2].getCantidad());
+                            rr[i][j].setDescripcion(r1[i][j].getDescripcion());
+                            rr[i][j].setPrecio(r1[i][j].getPrecio());
+                        }else if (rr[i][j].equals(null)) {
+                            rr[i][j].setDescripcion(r1[i][j].getDescripcion());
+                        }
+                    }
+                }
+            }
+        }
+
+        return rr;
     }
 }
